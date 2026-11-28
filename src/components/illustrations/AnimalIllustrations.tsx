@@ -700,8 +700,7 @@ export function AnimalIllustration({
         </svg>
       );
 
-    case 'dolphin':
-    default: {
+    case 'dolphin': {
       const leapY = buildBeatKeyframes(beats, durSec, 0, -18, 0.24);
       return (
         <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
@@ -756,6 +755,202 @@ export function AnimalIllustration({
             animate={{ x: [-8, 8, -8] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
           />
+        </svg>
+      );
+    }
+
+    case 'bear':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="ani-bear" />
+          <GroundShadow cy={274} rx={82} />
+          <SoundCallArcs x={228} y={132} color="#9A3412" beatOffsetsSec={beats} />
+          <circle cx={96} cy={78} r={24} fill="#9A4E22" stroke="#431407" strokeWidth="5" />
+          <circle cx={96} cy={78} r={12} fill="#FED7AA" />
+          <circle cx={204} cy={78} r={24} fill="#9A4E22" stroke="#431407" strokeWidth="5" />
+          <circle cx={204} cy={78} r={12} fill="#FED7AA" />
+          <ellipse cx={150} cy={214} rx={66} ry={52} fill="#A15628" stroke="#431407" strokeWidth="5" />
+          <ellipse cx={150} cy={214} rx={66} ry={52} fill="url(#ani-bear-sheen)" />
+          <ellipse cx={150} cy={220} rx={40} ry={34} fill="#FDE68A" />
+          <ellipse cx={116} cy={260} rx={22} ry={14} fill="#9A4E22" stroke="#431407" strokeWidth="5" />
+          <ellipse cx={184} cy={260} rx={22} ry={14} fill="#9A4E22" stroke="#431407" strokeWidth="5" />
+          <circle cx={150} cy={126} r={58} fill="#A15628" stroke="#431407" strokeWidth="5" />
+          <circle cx={150} cy={126} r={58} fill="url(#ani-bear-sheen)" />
+          <ellipse cx={150} cy={146} rx={32} ry={24} fill="#FEF3C7" />
+          <CuteEyes leftX={124} rightX={176} y={114} radius={8.5} color="#271206" />
+          <RosyCheeks leftX={104} rightX={196} y={134} />
+          <ellipse cx={150} cy={136} rx={12} ry={9} fill="#271206" />
+          <motion.ellipse
+            cx={150} cy={156} rx={12} ry={9} fill="#7F1D1D"
+            style={{ transformOrigin: '150px 152px' }}
+            animate={{ scaleY: mouthOpen.values }}
+            transition={{ duration: mouthOpen.duration, times: mouthOpen.times }}
+          />
+        </svg>
+      );
+
+    case 'bee':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="ani-bee" />
+          <SoundCallArcs x={238} y={134} color="#CA8A04" beatOffsetsSec={beats} />
+          <motion.g
+            initial={{ x: -160, y: 36 }}
+            animate={{ x: 0, y: [-10, 10, -10], rotate: [-4, 4, -4] }}
+            transition={{
+              x: { type: 'spring', stiffness: 120, damping: 16 },
+              y: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            style={{ transformOrigin: '150px 150px' }}
+          >
+            {/* Buzzing Translucent Wings */}
+            <motion.ellipse
+              cx={126} cy={92} rx={26} ry={40} fill="#E0F2FE" fillOpacity={0.85} stroke="#0284C7" strokeWidth="4"
+              animate={{ rotate: [-14, 14, -14] }}
+              transition={{ duration: 0.16, repeat: Infinity }}
+              style={{ transformOrigin: '140px 128px' }}
+            />
+            <motion.ellipse
+              cx={176} cy={92} rx={26} ry={40} fill="#E0F2FE" fillOpacity={0.85} stroke="#0284C7" strokeWidth="4"
+              animate={{ rotate: [14, -14, 14] }}
+              transition={{ duration: 0.16, repeat: Infinity }}
+              style={{ transformOrigin: '160px 128px' }}
+            />
+            {/* Stinger */}
+            <path d="M62 162 L38 172 L64 178 Z" fill="#1E293B" />
+            {/* Plump Striped Body */}
+            <ellipse cx={150} cy={166} rx={84} ry={58} fill="#FACC15" stroke="#451A03" strokeWidth="5" />
+            <path d="M112 114 Q102 166 112 218" stroke="#1E293B" strokeWidth="18" fill="none" />
+            <path d="M148 109 Q138 166 148 223" stroke="#1E293B" strokeWidth="18" fill="none" />
+            <ellipse cx={150} cy={166} rx={84} ry={58} fill="url(#ani-bee-sheen)" />
+            {/* Antennae */}
+            <path d="M196 118 Q208 88 222 92" fill="none" stroke="#451A03" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx={224} cy={92} r={6} fill="#1E293B" />
+            <CuteEyes leftX={184} rightX={212} y={154} radius={7.5} color="#1E293B" />
+            <RosyCheeks leftX={176} rightX={218} y={170} rx={8} ry={5} />
+            <path d="M188 176 Q198 186 210 176" fill="none" stroke="#451A03" strokeWidth="4.5" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'penguin':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="ani-peng" />
+          <ellipse cx={150} cy={262} rx={96} ry={18} fill="#BAE6FD" stroke="#0284C7" strokeWidth="4" />
+          <SoundCallArcs x={220} y={122} color="#0284C7" beatOffsetsSec={beats} />
+          <motion.g
+            animate={{ rotate: [-5, 5, -5] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '150px 248px' }}
+          >
+            {/* Orange Webbed Feet */}
+            <ellipse cx={120} cy={254} rx={24} ry={11} fill="#FB923C" stroke="#9A3412" strokeWidth="4.5" />
+            <ellipse cx={180} cy={254} rx={24} ry={11} fill="#FB923C" stroke="#9A3412" strokeWidth="4.5" />
+            {/* Flapping Flippers */}
+            <motion.ellipse
+              cx={76} cy={176} rx={18} ry={48} fill="#1E293B" stroke="#0F172A" strokeWidth="5"
+              animate={{ rotate: [12, -16, 12] }}
+              transition={{ duration: 0.9, repeat: Infinity }}
+              style={{ transformOrigin: '92px 150px' }}
+            />
+            <motion.ellipse
+              cx={224} cy={176} rx={18} ry={48} fill="#1E293B" stroke="#0F172A" strokeWidth="5"
+              animate={{ rotate: [-12, 16, -12] }}
+              transition={{ duration: 0.9, repeat: Infinity }}
+              style={{ transformOrigin: '208px 150px' }}
+            />
+            {/* Tuxedo Body */}
+            <ellipse cx={150} cy={172} rx={72} ry={84} fill="#1E293B" stroke="#0F172A" strokeWidth="5" />
+            <ellipse cx={150} cy={184} rx={52} ry={64} fill="#FFFFFF" />
+            <ellipse cx={150} cy={172} rx={72} ry={84} fill="url(#ani-peng-sheen)" />
+            {/* Face */}
+            <circle cx={130} cy={112} r={22} fill="#FFFFFF" />
+            <circle cx={170} cy={112} r={22} fill="#FFFFFF" />
+            <CuteEyes leftX={126} rightX={174} y={114} radius={8.5} color="#0F172A" />
+            <RosyCheeks leftX={108} rightX={192} y={132} />
+            {/* Beak */}
+            <path d="M136 124 L164 124 L150 140 Z" fill="#FACC15" stroke="#854D0E" strokeWidth="4" strokeLinejoin="round" />
+            <motion.ellipse
+              cx={150} cy={142} rx={10} ry={6} fill="#F97316"
+              style={{ transformOrigin: '150px 136px' }}
+              animate={{ scaleY: mouthOpen.values }}
+              transition={{ duration: mouthOpen.duration, times: mouthOpen.times }}
+            />
+          </motion.g>
+        </svg>
+      );
+
+    case 'goat':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="ani-goat" />
+          <GroundShadow cy={274} rx={76} />
+          <SoundCallArcs x={224} y={132} color="#65A30D" beatOffsetsSec={beats} />
+          <ellipse cx={150} cy={216} rx={58} ry={46} fill="#FEF9C3" stroke="#78350F" strokeWidth="5" />
+          <rect x={112} y={244} width={22} height={24} rx={9} fill="#78350F" />
+          <rect x={166} y={244} width={22} height={24} rx={9} fill="#78350F" />
+          {/* Ears & Curved Horns */}
+          <ellipse cx={86} cy={116} rx={24} ry={12} fill="#FDE68A" stroke="#78350F" strokeWidth="4.5" transform="rotate(-18 86 116)" />
+          <ellipse cx={214} cy={116} rx={24} ry={12} fill="#FDE68A" stroke="#78350F" strokeWidth="4.5" transform="rotate(18 214 116)" />
+          <path d="M116 76 Q102 44 82 54 Q98 76 112 84 Z" fill="#F59E0B" stroke="#78350F" strokeWidth="4.5" />
+          <path d="M184 76 Q198 44 218 54 Q202 76 188 84 Z" fill="#F59E0B" stroke="#78350F" strokeWidth="4.5" />
+          <ellipse cx={150} cy={128} rx={52} ry={50} fill="#FEF9C3" stroke="#78350F" strokeWidth="5" />
+          <ellipse cx={150} cy={128} rx={52} ry={50} fill="url(#ani-goat-sheen)" />
+          {/* Cute Goatee */}
+          <path d="M140 174 L160 174 L150 198 Z" fill="#FDE68A" stroke="#78350F" strokeWidth="4" strokeLinejoin="round" />
+          <CuteEyes leftX={126} rightX={174} y={118} radius={8.5} color="#451A03" />
+          <RosyCheeks leftX={108} rightX={192} y={136} />
+          <motion.ellipse
+            cx={150} cy={156} rx={11} ry={7} fill="#9F1239"
+            style={{ transformOrigin: '150px 152px' }}
+            animate={{ scaleY: mouthOpen.values }}
+            transition={{ duration: mouthOpen.duration, times: mouthOpen.times }}
+          />
+        </svg>
+      );
+
+    case 'rabbit':
+    default: {
+      const hopY = buildBeatKeyframes(beats, durSec, 0, -24, 0.18);
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="ani-rab" />
+          <GroundShadow cy={274} rx={72} />
+          <motion.g
+            animate={{ y: hopY.values }}
+            transition={{ duration: hopY.duration, times: hopY.times, ease: 'easeOut' }}
+          >
+            {/* Tall Floppy Bunny Ears */}
+            <motion.g
+              animate={{ rotate: [-6, 6, -6] }}
+              transition={{ duration: 1.6, repeat: Infinity }}
+              style={{ transformOrigin: '122px 92px' }}
+            >
+              <ellipse cx={118} cy={58} rx={18} ry={44} fill="#FFFFFF" stroke="#831843" strokeWidth="5" transform="rotate(-10 118 58)" />
+              <ellipse cx={118} cy={60} rx={9} ry={28} fill="#FBCFE8" transform="rotate(-10 118 60)" />
+            </motion.g>
+            <motion.g
+              animate={{ rotate: [6, -6, 6] }}
+              transition={{ duration: 1.6, repeat: Infinity }}
+              style={{ transformOrigin: '178px 92px' }}
+            >
+              <ellipse cx={182} cy={58} rx={18} ry={44} fill="#FFFFFF" stroke="#831843" strokeWidth="5" transform="rotate(10 182 58)" />
+              <ellipse cx={182} cy={60} rx={9} ry={28} fill="#FBCFE8" transform="rotate(10 182 60)" />
+            </motion.g>
+            {/* Body */}
+            <ellipse cx={150} cy={216} rx={56} ry={46} fill="#FFFFFF" stroke="#831843" strokeWidth="5" />
+            <ellipse cx={150} cy={222} rx={34} ry={30} fill="#FCE7F3" />
+            <ellipse cx={120} cy={256} rx={20} ry={13} fill="#FFFFFF" stroke="#831843" strokeWidth="5" />
+            <ellipse cx={180} cy={256} rx={20} ry={13} fill="#FFFFFF" stroke="#831843" strokeWidth="5" />
+            {/* Head */}
+            <circle cx={150} cy={136} r={54} fill="#FFFFFF" stroke="#831843" strokeWidth="5" />
+            <circle cx={150} cy={136} r={54} fill="url(#ani-rab-sheen)" />
+            <CuteEyes leftX={126} rightX={174} y={128} radius={8.5} color="#500724" />
+            <RosyCheeks leftX={106} rightX={194} y={144} color="#F9A8D4" />
+            <path d="M142 142 L158 142 L150 150 Z" fill="#F43F5E" />
+            <path d="M138 156 Q144 164 150 154 Q156 164 162 156" fill="none" stroke="#831843" strokeWidth="4.5" strokeLinecap="round" />
+          </motion.g>
         </svg>
       );
     }

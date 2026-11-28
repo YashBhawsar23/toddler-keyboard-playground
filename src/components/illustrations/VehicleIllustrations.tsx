@@ -415,7 +415,6 @@ export function VehicleIllustration({
       );
 
     case 'ship':
-    default:
       return (
         <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
           <ToyLightingDefs idPrefix="veh-ship" />
@@ -459,6 +458,202 @@ export function VehicleIllustration({
             animate={{ x: [10, -10, 10] }}
             transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
           />
+        </svg>
+      );
+
+    case 'tractor':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="veh-trac" />
+          <rect x={10} y={242} width={280} height={24} rx={12} fill="#854D0E" />
+          <motion.g
+            initial={{ x: -240 }}
+            animate={{ x: 0, y: [-2, 3, -2] }}
+            transition={{
+              x: { type: 'spring', stiffness: 120, damping: 16 },
+              y: { duration: 0.5, repeat: Infinity },
+            }}
+          >
+            {/* Exhaust Puff */}
+            <motion.circle
+              cx={202} cy={72} r={14} fill="#FFFFFF" opacity={0.85}
+              animate={{ y: [0, -16, 0], scale: [0.85, 1.2, 0.85] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+            />
+            <rect x={194} y={88} width={14} height={42} rx={5} fill="#334155" stroke="#0F172A" strokeWidth="4" />
+            {/* Cab & Hood */}
+            <rect x={68} y={92} width={76} height={74} rx={12} fill="#22C55E" stroke="#14532D" strokeWidth="5" />
+            <rect x={60} y={82} width={92} height={16} rx={8} fill="#FACC15" stroke="#854D0E" strokeWidth="4.5" />
+            <rect x={82} y={108} width={48} height={42} rx={8} fill="#BAE6FD" stroke="#14532D" strokeWidth="4" />
+            <rect x={144} y={128} width={96} height={68} rx={16} fill="#16A34A" stroke="#14532D" strokeWidth="5" />
+            <rect x={144} y={128} width={96} height={68} rx={16} fill="url(#veh-trac-sheen)" />
+            <circle cx={234} cy={154} r={10} fill="#FEF08A" stroke="#14532D" strokeWidth="3.5" />
+            {/* Giant Rear Wheel + Front Wheel */}
+            <motion.g
+              style={{ transformOrigin: '98px 206px' }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+            >
+              <circle cx={98} cy={206} r={42} fill="#1E293B" stroke="#0F172A" strokeWidth="6" />
+              <circle cx={98} cy={206} r={22} fill="#FACC15" stroke="#854D0E" strokeWidth="4" />
+              <circle cx={98} cy={206} r={8} fill="#1E293B" />
+            </motion.g>
+            <motion.g
+              style={{ transformOrigin: '214px 220px' }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+            >
+              <circle cx={214} cy={220} r={26} fill="#1E293B" stroke="#0F172A" strokeWidth="5" />
+              <circle cx={214} cy={220} r={12} fill="#FACC15" />
+            </motion.g>
+          </motion.g>
+        </svg>
+      );
+
+    case 'rocket':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="veh-rocket" />
+          {/* Twinkling Stars */}
+          {[
+            { cx: 64, cy: 84, r: 7 },
+            { cx: 238, cy: 96, r: 8 },
+            { cx: 56, cy: 204, r: 6 },
+            { cx: 242, cy: 214, r: 7 },
+          ].map((st, idx) => (
+            <motion.circle
+              key={idx}
+              cx={st.cx} cy={st.cy} r={st.r} fill="#FDE047"
+              animate={{ scale: [0.8, 1.3, 0.8], opacity: [0.5, 1, 0.5] }}
+              transition={{ duration: 1.4, repeat: Infinity, delay: idx * 0.2 }}
+              style={{ transformOrigin: `${st.cx}px ${st.cy}px` }}
+            />
+          ))}
+          <motion.g
+            initial={{ y: 120 }}
+            animate={{ y: [-8, 8, -8], rotate: [-2, 2, -2] }}
+            transition={{
+              y: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
+              rotate: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            style={{ transformOrigin: '150px 150px' }}
+          >
+            {/* Fiery Exhaust Flame */}
+            <motion.path
+              d="M126 216 Q150 278 174 216 Z"
+              fill="#FB923C"
+              animate={{ scaleY: [0.85, 1.25, 0.85] }}
+              transition={{ duration: 0.25, repeat: Infinity }}
+              style={{ transformOrigin: '150px 216px' }}
+            />
+            <motion.path
+              d="M136 216 Q150 258 164 216 Z"
+              fill="#FACC15"
+              animate={{ scaleY: [1.1, 0.8, 1.1] }}
+              transition={{ duration: 0.25, repeat: Infinity }}
+              style={{ transformOrigin: '150px 216px' }}
+            />
+            {/* Rocket Fins */}
+            <path d="M104 164 L64 216 L106 206 Z" fill="#EF4444" stroke="#7F1D1D" strokeWidth="5" strokeLinejoin="round" />
+            <path d="M196 164 L236 216 L194 206 Z" fill="#EF4444" stroke="#7F1D1D" strokeWidth="5" strokeLinejoin="round" />
+            {/* Rocket Body */}
+            <path
+              d="M150 38 C194 74 202 146 192 216 L108 216 C98 146 106 74 150 38 Z"
+              fill="#F8FAFC" stroke="#1E293B" strokeWidth="5.5" strokeLinejoin="round"
+            />
+            <path d="M150 38 C170 55 182 80 186 98 L114 98 C118 80 130 55 150 38 Z" fill="#EF4444" stroke="#7F1D1D" strokeWidth="4.5" />
+            {/* Space Porthole Window */}
+            <circle cx={150} cy={144} r={26} fill="#38BDF8" stroke="#1E293B" strokeWidth="5" />
+            <circle cx={142} cy={136} r={7} fill="#FFFFFF" opacity={0.65} />
+          </motion.g>
+        </svg>
+      );
+
+    case 'bicycle':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="veh-bike" />
+          <rect x={10} y={244} width={280} height={22} rx={11} fill="#64748B" />
+          <SoundCallArcs x={208} y={96} color="#0284C7" beatOffsetsSec={beats} />
+          <motion.g
+            initial={{ x: -240 }}
+            animate={{ x: 0, y: [-2, 2, -2] }}
+            transition={{
+              x: { type: 'spring', stiffness: 135, damping: 16 },
+              y: { duration: 0.7, repeat: Infinity },
+            }}
+          >
+            {/* Spinning Spokes Wheels */}
+            {[84, 216].map((cx) => (
+              <motion.g
+                key={cx}
+                style={{ transformOrigin: `${cx}px 206px` }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
+              >
+                <circle cx={cx} cy={206} r={38} fill="none" stroke="#1E293B" strokeWidth="10" />
+                <circle cx={cx} cy={206} r={10} fill="#FACC15" stroke="#1E293B" strokeWidth="3.5" />
+                <line x1={cx - 32} y1={206} x2={cx + 32} y2={206} stroke="#94A3B8" strokeWidth="3" />
+                <line x1={cx} y1={174} x2={cx} y2={238} stroke="#94A3B8" strokeWidth="3" />
+              </motion.g>
+            ))}
+            {/* Colorful Frame */}
+            <path d="M84 206 L142 206 L192 142 L118 142 Z" fill="none" stroke="#0EA5E9" strokeWidth="10" strokeLinejoin="round" />
+            <line x1={142} y1={206} x2={112} y2={114} stroke="#0EA5E9" strokeWidth="10" strokeLinecap="round" />
+            <line x1={216} y1={206} x2={182} y2={106} stroke="#0EA5E9" strokeWidth="10" strokeLinecap="round" />
+            {/* Seat & Handlebars & Brass Bell */}
+            <ellipse cx={108} cy={112} rx={20} ry={7} fill="#EF4444" stroke="#7F1D1D" strokeWidth="3.5" />
+            <path d="M168 106 L196 106 Q206 106 204 118" fill="none" stroke="#1E293B" strokeWidth="8" strokeLinecap="round" />
+            <circle cx={194} cy={96} r={8} fill="#FACC15" stroke="#854D0E" strokeWidth="3" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'submarine':
+    default:
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="veh-sub" />
+          {/* Underwater Bubbles */}
+          {[
+            { cx: 56, cy: 132, r: 9, delay: 0 },
+            { cx: 44, cy: 102, r: 12, delay: 0.25 },
+            { cx: 220, cy: 76, r: 8, delay: 0.45 },
+          ].map((b, i) => (
+            <motion.circle
+              key={i}
+              cx={b.cx} cy={b.cy} r={b.r} fill="#BAE6FD" fillOpacity={0.65} stroke="#FFFFFF" strokeWidth="3"
+              animate={{ y: [10, -18, 10] }}
+              transition={{ duration: 2.0, repeat: Infinity, delay: b.delay }}
+            />
+          ))}
+          <motion.g
+            initial={{ x: -160 }}
+            animate={{ x: 0, y: [-8, 8, -8] }}
+            transition={{
+              x: { type: 'spring', stiffness: 110, damping: 16 },
+              y: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
+            }}
+          >
+            {/* Periscope */}
+            <path d="M148 92 L148 56 Q148 44 166 46 L176 46" fill="none" stroke="#0C4A6E" strokeWidth="10" strokeLinecap="round" />
+            {/* Conning Tower */}
+            <rect x={116} y={90} width={68} height={36} rx={12} fill="#F59E0B" stroke="#78350F" strokeWidth="5" />
+            {/* Spinning Rear Propeller */}
+            <motion.ellipse
+              cx={46} cy={176} rx={8} ry={28} fill="#EF4444" stroke="#7F1D1D" strokeWidth="4"
+              animate={{ scaleY: [1, 0.25, 1] }}
+              transition={{ duration: 0.25, repeat: Infinity }}
+              style={{ transformOrigin: '46px 176px' }}
+            />
+            {/* Yellow Hull */}
+            <ellipse cx={154} cy={176} rx={98} ry={54} fill="#FACC15" stroke="#854D0E" strokeWidth="5.5" />
+            <ellipse cx={154} cy={176} rx={98} ry={54} fill="url(#veh-sub-sheen)" />
+            {/* Portholes */}
+            {[106, 154, 202].map((cx) => (
+              <circle key={cx} cx={cx} cy={172} r={16} fill="#38BDF8" stroke="#0C4A6E" strokeWidth="4.5" />
+            ))}
+          </motion.g>
         </svg>
       );
   }

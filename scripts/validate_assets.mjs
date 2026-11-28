@@ -21,8 +21,8 @@ while ((m = entryRegex.exec(expSrc)) !== null) {
   });
 }
 
-if (entries.length < 70) {
-  throw new Error(`Expected >= 70 experiences, found ${entries.length}`);
+if (entries.length < 95) {
+  throw new Error(`Expected >= 95 experiences, found ${entries.length}`);
 }
 
 const errors = [];

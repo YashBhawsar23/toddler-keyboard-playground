@@ -478,7 +478,6 @@ export function ObjectIllustration({
       );
 
     case 'bubble-wand':
-    default:
       return (
         <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
           <ToyLightingDefs idPrefix="obj-wand" />
@@ -512,6 +511,176 @@ export function ObjectIllustration({
             {/* Bubble Ring */}
             <circle cx={142} cy={126} r={34} fill="#38BDF8" fillOpacity={0.35} stroke="#F43F5E" strokeWidth="10" />
             <circle cx={142} cy={126} r={34} fill="none" stroke="#FDE047" strokeWidth="3" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'toothbrush':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-brush" />
+          {[
+            { cx: 196, cy: 84, r: 10, delay: 0 },
+            { cx: 232, cy: 96, r: 13, delay: 0.2 },
+            { cx: 214, cy: 64, r: 8, delay: 0.4 },
+          ].map((b, i) => (
+            <motion.circle
+              key={i}
+              cx={b.cx} cy={b.cy} r={b.r} fill="#CCFBF1" stroke="#FFFFFF" strokeWidth="3"
+              animate={{ y: [6, -12, 6], scale: [0.85, 1.15, 0.85] }}
+              transition={{ duration: 1.4, repeat: Infinity, delay: b.delay }}
+            />
+          ))}
+          <motion.g
+            animate={{ x: [-16, 16, -16], rotate: [-16, -10, -16] }}
+            transition={{ duration: 0.65, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '150px 160px' }}
+          >
+            {/* Bristles */}
+            {[164, 178, 192, 206, 220].map((x) => (
+              <rect key={x} x={x} y={114} width={10} height={34} rx={5} fill="#FFFFFF" stroke="#0F766E" strokeWidth="3.5" />
+            ))}
+            {/* Mint Toothpaste Swirl */}
+            <path d="M162 114 Q182 88 212 102 Q230 110 236 114 Z" fill="#38BDF8" stroke="#0369A1" strokeWidth="4" />
+            {/* Brush Handle */}
+            <rect x={44} y={144} width={196} height={26} rx={13} fill="#14B8A6" stroke="#134E4A" strokeWidth="5" />
+            <rect x={68} y={150} width={66} height={14} rx={7} fill="#FACC15" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'umbrella':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-umb" />
+          <motion.g
+            initial={{ scaleY: 0.55, scaleX: 0.45 }}
+            animate={{ scaleY: 1, scaleX: 1, rotate: [-4, 4, -4] }}
+            transition={{
+              scaleY: { type: 'spring', stiffness: 220, damping: 14 },
+              scaleX: { type: 'spring', stiffness: 220, damping: 14 },
+              rotate: { duration: 2.6, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            style={{ transformOrigin: '150px 150px' }}
+          >
+            {/* Handle */}
+            <path d="M150 62 L150 236 C150 256 176 258 178 236" fill="none" stroke="#B45309" strokeWidth="12" strokeLinecap="round" />
+            {/* Colorful Rainbow Canopy */}
+            <path d="M46 154 C46 92 94 56 150 56 C206 56 254 92 254 154 Q228 138 202 154 Q176 138 150 154 Q124 138 98 154 Q72 138 46 154 Z" fill="#EC4899" stroke="#831843" strokeWidth="5.5" strokeLinejoin="round" />
+            <path d="M98 154 C104 92 126 56 150 56 C174 56 196 92 202 154 Q176 138 150 154 Q124 138 98 154 Z" fill="#FACC15" stroke="#831843" strokeWidth="4.5" strokeLinejoin="round" />
+            <path d="M130 154 C134 94 142 56 150 56 C158 56 166 94 170 154 Q150 140 130 154 Z" fill="#38BDF8" stroke="#831843" strokeWidth="4" />
+            <circle cx={150} cy={52} r={8} fill="#FACC15" stroke="#831843" strokeWidth="4" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'cup':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-cup" />
+          <GroundShadow cy={266} rx={72} />
+          <motion.g
+            animate={{ rotate: [-8, 8, -8] }}
+            transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '150px 168px' }}
+          >
+            {/* Sippy Handles */}
+            <path d="M96 134 C62 134 60 198 98 202" fill="none" stroke="#38BDF8" strokeWidth="14" strokeLinecap="round" />
+            <path d="M204 134 C238 134 240 198 202 202" fill="none" stroke="#38BDF8" strokeWidth="14" strokeLinecap="round" />
+            {/* Spout & Lid */}
+            <path d="M138 58 L162 58 L166 88 L134 88 Z" fill="#FACC15" stroke="#0C4A6E" strokeWidth="4.5" />
+            <ellipse cx={150} cy={104} rx={62} ry={20} fill="#0EA5E9" stroke="#0C4A6E" strokeWidth="5" />
+            {/* Cup Body */}
+            <path d="M92 108 L208 108 L194 236 C192 248 174 254 150 254 C126 254 108 248 106 236 Z" fill="#BAE6FD" stroke="#0C4A6E" strokeWidth="5.5" strokeLinejoin="round" />
+            <path d="M92 108 L208 108 L194 236 C192 248 174 254 150 254 C126 254 108 248 106 236 Z" fill="url(#obj-cup-sheen)" />
+            <CuteEyes leftX={130} rightX={170} y={168} radius={7.5} color="#0C4A6E" />
+            <RosyCheeks leftX={116} rightX={184} y={184} rx={8} ry={5} />
+            <path d="M138 188 Q150 198 162 188" fill="none" stroke="#0C4A6E" strokeWidth="4.5" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'book':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-book" />
+          <GroundShadow cy={258} rx={96} />
+          <motion.g
+            initial={{ scale: 0.72 }}
+            animate={{ scale: beatPulse.values, y: [-4, 4, -4] }}
+            transition={{
+              scale: { duration: beatPulse.duration, times: beatPulse.times },
+              y: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            style={{ transformOrigin: '150px 160px' }}
+          >
+            {/* Cover */}
+            <rect x={44} y={88} width={212} height={148} rx={16} fill="#6366F1" stroke="#312E81" strokeWidth="5.5" />
+            {/* Left & Right Open Pages */}
+            <path d="M56 98 Q106 86 150 104 L150 226 Q106 210 56 222 Z" fill="#FFFBEB" stroke="#312E81" strokeWidth="4.5" strokeLinejoin="round" />
+            <path d="M244 98 Q194 86 150 104 L150 226 Q194 210 244 222 Z" fill="#FEF9C3" stroke="#312E81" strokeWidth="4.5" strokeLinejoin="round" />
+            {/* Picture Star on Page */}
+            <path d="M102 132 L110 150 L128 152 L114 164 L118 182 L102 172 L86 182 L90 164 L76 152 L94 150 Z" fill="#FACC15" stroke="#854D0E" strokeWidth="3.5" strokeLinejoin="round" />
+            {/* Picture Lines on Right Page */}
+            <line x1={170} y1={134} x2={222} y2={134} stroke="#EC4899" strokeWidth="7" strokeLinecap="round" />
+            <line x1={170} y1={156} x2={216} y2={156} stroke="#38BDF8" strokeWidth="7" strokeLinecap="round" />
+            <line x1={170} y1={178} x2={222} y2={178} stroke="#22C55E" strokeWidth="7" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'spoon':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-spoon" />
+          <GroundShadow cy={268} rx={58} />
+          <motion.g
+            animate={{ rotate: [-14, 14, -14], scale: beatPulse.values }}
+            transition={{
+              rotate: { duration: 1.6, repeat: Infinity, ease: 'easeInOut' },
+              scale: { duration: beatPulse.duration, times: beatPulse.times },
+            }}
+            style={{ transformOrigin: '150px 160px' }}
+          >
+            {/* Handle */}
+            <rect x={136} y={128} width={28} height={134} rx={14} fill="#A78BFA" stroke="#4C1D95" strokeWidth="5" />
+            {/* Shiny Bowl */}
+            <ellipse cx={150} cy={96} rx={44} ry={58} fill="#E2E8F0" stroke="#4C1D95" strokeWidth="5.5" />
+            <ellipse cx={150} cy={96} rx={30} ry={42} fill="#F8FAFC" />
+            <CuteEyes leftX={136} rightX={164} y={88} radius={6.5} color="#4C1D95" />
+            <RosyCheeks leftX={124} rightX={176} y={102} rx={7} ry={4} />
+            <path d="M140 106 Q150 116 160 106" fill="none" stroke="#4C1D95" strokeWidth="4" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'rubber-duck':
+    default:
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="obj-rduck" />
+          {/* Soapy Bath Foam */}
+          <ellipse cx={150} cy={252} rx={104} ry={22} fill="#BAE6FD" stroke="#0284C7" strokeWidth="4" />
+          {[82, 114, 186, 218].map((cx) => (
+            <circle key={cx} cx={cx} cy={246} r={14} fill="#FFFFFF" opacity={0.85} />
+          ))}
+          <motion.g
+            animate={{ scale: beatPulse.values, y: [-4, 4, -4] }}
+            transition={{
+              scale: { duration: beatPulse.duration, times: beatPulse.times },
+              y: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            style={{ transformOrigin: '150px 180px' }}
+          >
+            <ellipse cx={154} cy={196} rx={64} ry={48} fill="#FACC15" stroke="#854D0E" strokeWidth="5" />
+            <ellipse cx={154} cy={196} rx={64} ry={48} fill="url(#obj-rduck-sheen)" />
+            <path d="M210 180 Q242 162 232 198 Z" fill="#FACC15" stroke="#854D0E" strokeWidth="4.5" strokeLinejoin="round" />
+            <ellipse cx={154} cy={196} rx={36} ry={24} fill="#FEF08A" stroke="#854D0E" strokeWidth="4" />
+            <circle cx={136} cy={120} r={48} fill="#FACC15" stroke="#854D0E" strokeWidth="5" />
+            <circle cx={136} cy={120} r={48} fill="url(#obj-rduck-sheen)" />
+            <CuteEyes leftX={116} rightX={152} y={114} radius={8} color="#451A03" />
+            <RosyCheeks leftX={100} rightX={168} y={132} />
+            <ellipse cx={124} cy={138} rx={24} ry={12} fill="#FB923C" stroke="#854D0E" strokeWidth="4.5" />
           </motion.g>
         </svg>
       );

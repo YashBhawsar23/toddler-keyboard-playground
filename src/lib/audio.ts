@@ -34,6 +34,9 @@ const PITCHED_INSTRUMENTS = new Set<SoundEffectId>([
   'trumpet',
   'flute',
   'musical-notes',
+  'saxophone',
+  'violin',
+  'harp',
 ]);
 const MUSICAL_TRANSPOSITIONS = [1.0, 1.1225, 0.8909, 1.3348];
 
@@ -1310,6 +1313,8 @@ class ToddlerAudioEngine {
         break;
       }
       case 'milk-bottle':
+      case 'cup':
+      case 'submarine':
       case 'bubble-wand': {
         [0.04, 0.2, 0.36, 0.52].forEach((delay, idx) => {
           const f = 320 + idx * 140;
@@ -1321,6 +1326,141 @@ class ToddlerAudioEngine {
             duration: 0.11,
             peakGain: 0.28,
             attack: 0.005,
+          });
+        });
+        break;
+      }
+      case 'bear': {
+        this.scheduleTone(voice, {
+          type: 'sawtooth',
+          freqStart: 100,
+          freqEnd: 68,
+          duration: 0.68,
+          peakGain: 0.24,
+          attack: 0.07,
+          filterFreq: 340,
+        });
+        break;
+      }
+      case 'bee': {
+        [0.02, 0.34].forEach((delay) => {
+          this.scheduleTone(voice, {
+            type: 'sawtooth',
+            delay,
+            freqStart: 200,
+            freqEnd: 220,
+            duration: 0.28,
+            peakGain: 0.2,
+            filterFreq: 680,
+            vibratoHz: 24,
+            vibratoDepth: 12,
+          });
+        });
+        break;
+      }
+      case 'penguin':
+      case 'rubber-duck': {
+        [0.02, 0.28].forEach((delay) => {
+          this.scheduleTone(voice, {
+            type: 'triangle',
+            delay,
+            freqStart: 920,
+            freqEnd: 1380,
+            duration: 0.16,
+            peakGain: 0.28,
+          });
+        });
+        break;
+      }
+      case 'goat': {
+        this.scheduleFormantCall(voice, {
+          pitchPoints: [
+            [0, 285],
+            [0.35, 315],
+            [1, 240],
+          ],
+          f1Points: [
+            [0, 880],
+            [1, 740],
+          ],
+          f2Points: [
+            [0, 1850],
+            [1, 1550],
+          ],
+          duration: 0.62,
+          peakGain: 0.42,
+          vibratoHz: 25,
+          vibratoDepth: 22,
+        });
+        break;
+      }
+      case 'tractor': {
+        this.scheduleNoise(voice, {
+          duration: 0.72,
+          peakGain: 0.24,
+          filterType: 'lowpass',
+          freqStart: 360,
+          lfoHz: 9,
+        });
+        break;
+      }
+      case 'rocket': {
+        this.scheduleNoise(voice, {
+          duration: 0.78,
+          peakGain: 0.26,
+          filterType: 'bandpass',
+          freqStart: 320,
+          freqEnd: 920,
+        });
+        this.scheduleTone(voice, {
+          type: 'sine',
+          freqStart: 200,
+          freqEnd: 720,
+          duration: 0.68,
+          peakGain: 0.22,
+        });
+        break;
+      }
+      case 'bicycle':
+      case 'spoon': {
+        [0.02, 0.24].forEach((delay) => {
+          this.playInstrumentNote(voice, 'bell', 1318.5, delay);
+        });
+        break;
+      }
+      case 'saxophone':
+      case 'violin': {
+        const root = PENTATONIC_SCALE[noteIndex % 5];
+        [0.02, 0.24, 0.46].forEach((delay, idx) => {
+          this.scheduleTone(voice, {
+            type: soundId === 'saxophone' ? 'sawtooth' : 'triangle',
+            delay,
+            freqStart: root * (idx === 0 ? 1 : idx === 1 ? 1.25 : 1.5),
+            duration: 0.24,
+            peakGain: 0.24,
+            filterFreq: 1800,
+            vibratoHz: 5.5,
+            vibratoDepth: 6,
+          });
+        });
+        break;
+      }
+      case 'harp': {
+        [261.63, 329.63, 392.0, 523.25, 659.25].forEach((f, i) => {
+          this.playInstrumentNote(voice, 'guitar', f, i * 0.075);
+        });
+        break;
+      }
+      case 'maracas':
+      case 'toothbrush':
+      case 'book': {
+        [0.02, 0.18, 0.34].forEach((delay) => {
+          this.scheduleNoise(voice, {
+            delay,
+            duration: 0.12,
+            peakGain: 0.24,
+            filterType: 'bandpass',
+            freqStart: 2600,
           });
         });
         break;

@@ -464,7 +464,61 @@ def build_all_sounds() -> dict[str, np.ndarray]:
     mix_at(dolphin, whistle, 0.34, 1.0)
     s["animals/dolphin"] = dolphin
 
-    # --- B. COLORS & SHAPES (14 unique bright chimes/pops/boings) ---
+    # 16. Bear (Warm friendly low Grrr growl)
+    bear = formant_voice(
+        0.88,
+        [(0.0, 96), (0.30, 114), (0.75, 84), (1.0, 68)],
+        f1=360, f2=780, f3=1550,
+        vibrato_hz=14, vibrato_depth=5, roughness=0.55, breath=0.20,
+        attack_s=0.07, release_s=0.22,
+    )
+    s["animals/bear"] = biquad_lowpass(bear, 1650.0)
+
+    # 17. Bee (Playful melodic Buzz-Buzz!)
+    bee = np.zeros(int(0.78 * SR))
+    for d, f0, f1 in [(0.02, 195, 225), (0.34, 210, 185)]:
+        dur_b = 0.30
+        t_b = t_axis(dur_b)
+        n_b = len(t_b)
+        f_b = np.linspace(f0, f1, n_b) + 12.0 * np.sin(2 * math.pi * 24.0 * t_b)
+        bz = glottal_wave(f_b, harmonics=11, roughness=0.15)
+        bz = biquad_bandpass(bz, 620.0, q=1.8) * env_ad(n_b, 0.03, 0.08)
+        mix_at(bee, bz, d, 0.95)
+    s["animals/bee"] = bee
+
+    # 18. Penguin (Cheerful waddling Peep! Peep!)
+    penguin = np.zeros(int(0.68 * SR))
+    for d, lo, hi in [(0.03, 760, 1140), (0.28, 840, 1280)]:
+        pg = formant_voice(
+            0.18,
+            [(0.0, lo), (0.45, hi), (1.0, lo * 0.92)],
+            f1=1200, f2=2250, f3=3100,
+            roughness=0.18, breath=0.06, attack_s=0.015, release_s=0.05,
+        )
+        mix_at(penguin, pg, d, 0.95)
+    s["animals/penguin"] = penguin
+
+    # 19. Goat (Nasal vibrato kid-goat Mehhh!)
+    s["animals/goat"] = formant_voice(
+        0.76,
+        [(0.0, 285), (0.35, 315), (1.0, 240)],
+        f1=880, f2=1850, f3=2600,
+        vibrato_hz=26, vibrato_depth=24, roughness=0.30, breath=0.05,
+        attack_s=0.04, release_s=0.15,
+    )
+
+    # 20. Rabbit (Soft bouncy Hop-hop + cute nibble crunch)
+    rabbit = np.zeros(int(0.68 * SR))
+    for d, f0, f1 in [(0.03, 240, 560), (0.28, 280, 640)]:
+        hop = sine_sweep(0.16, f0, f1) * env_perc(int(0.16 * SR), 0.006, 0.06)
+        mix_at(rabbit, hop, d, 0.85)
+    for d in [0.16, 0.42]:
+        n_nib = int(0.08 * SR)
+        nib = biquad_bandpass(pink_noise(n_nib), 1950.0, q=1.5) * env_perc(n_nib, 0.003, 0.025)
+        mix_at(rabbit, nib, d, 0.55)
+    s["animals/rabbit"] = rabbit
+
+    # --- B. COLORS & SHAPES (20 unique bright chimes/pops/boings) ---
     color_configs = [
         ("colors/red-heart", "bell", [523.25, 659.25]),
         ("colors/blue-circle", "boing", [220.0, 523.25]),
@@ -480,6 +534,12 @@ def build_all_sounds() -> dict[str, np.ndarray]:
         ("colors/orange-square", "pop", [300.0, 783.99]),
         ("colors/purple-star", "bell", [523.25, 783.99, 1046.5]),
         ("colors/pink-heart", "bell", [587.33, 739.99, 880.0]),
+        ("colors/orange-oval", "boing", [250.0, 659.25]),
+        ("colors/blue-oval", "pop", [310.0, 698.46]),
+        ("colors/green-pentagon", "xylo", [523.25, 659.25, 880.0]),
+        ("colors/purple-hexagon", "bell", [440.0, 659.25, 987.77]),
+        ("colors/yellow-crescent", "bell", [659.25, 783.99, 1174.66]),
+        ("colors/pink-star", "xylo", [587.33, 783.99, 1046.5]),
     ]
     for key, kind, notes in color_configs:
         buf = np.zeros(int(0.72 * SR))
@@ -596,7 +656,46 @@ def build_all_sounds() -> dict[str, np.ndarray]:
         mix_at(bus, b_h, d, 0.9)
     s["vehicles/bus"] = bus
 
-    # --- D. MUSICAL PLAYGROUND (9) ---
+    # 9. Tractor (Rhythmic friendly Chugga-chugga farm tractor!)
+    t_tr = t_axis(0.86)
+    n_tr = len(t_tr)
+    chug_env = 0.5 + 0.5 * np.sin(2 * math.pi * 8.5 * t_tr)
+    tr_eng = biquad_lowpass(glottal_wave(np.full(n_tr, 62.0), harmonics=8, roughness=0.3), 340.0) * chug_env
+    tr_horn = np.zeros(n_tr)
+    mix_at(tr_horn, tone_piano(349.23, 0.22), 0.35, 0.5)
+    s["vehicles/tractor"] = tr_eng * env_ad(n_tr, 0.06, 0.18) + tr_horn
+
+    # 10. Rocket (Ascending Space Whoosh + Sparkle Blast-Off!)
+    t_rk = t_axis(0.92)
+    n_rk = len(t_rk)
+    nz_rk = pink_noise(n_rk)
+    thruster = np.concatenate([
+        biquad_bandpass(nz_rk[: n_rk // 2], 320.0, q=1.1),
+        biquad_bandpass(nz_rk[n_rk // 2 :], 760.0, q=1.1),
+    ]) * env_ad(n_rk, 0.10, 0.22)
+    rk_sweep = sine_sweep(0.75, 190.0, 720.0) * env_ad(int(0.75 * SR), 0.06, 0.20)
+    rocket = thruster.copy()
+    mix_at(rocket, rk_sweep, 0.04, 0.65)
+    mix_at(rocket, tone_bell(1046.5, 0.38), 0.38, 0.6)
+    s["vehicles/rocket"] = rocket
+
+    # 11. Bicycle (Crisp metallic Ring-Ring! bell)
+    bike = np.zeros(int(0.76 * SR))
+    for d in [0.02, 0.24]:
+        for sub_i in range(2):
+            mix_at(bike, tone_bell(1318.5 if sub_i == 0 else 1567.98, 0.30), d + sub_i * 0.06, 0.85)
+    s["vehicles/bicycle"] = bike
+
+    # 12. Submarine (Underwater Sonar Ping + Rising Bubbles)
+    sub = np.zeros(int(0.84 * SR))
+    ping = np.sin(2 * math.pi * 987.77 * t_axis(0.46)) * env_perc(int(0.46 * SR), 0.004, 0.18)
+    mix_at(sub, ping, 0.05, 0.85)
+    for idx, d in enumerate([0.34, 0.48, 0.62]):
+        f = 340 + idx * 110
+        mix_at(sub, sine_sweep(0.11, f, f * 1.9) * env_perc(int(0.11 * SR), 0.004, 0.038), d, 0.7)
+    s["vehicles/submarine"] = sub
+
+    # --- D. MUSICAL PLAYGROUND (13) ---
     # 1. Piano
     piano = np.zeros(int(0.82 * SR))
     for i, f in enumerate([523.25, 659.25, 783.99]):
@@ -674,6 +773,40 @@ def build_all_sounds() -> dict[str, np.ndarray]:
     for i, f in enumerate([523.25, 659.25, 783.99, 1046.5]):
         mix_at(mnotes, tone_piano(f, 0.48), i * 0.11, 0.75)
     s["instruments/musical-notes"] = mnotes
+
+    # 10. Saxophone (Warm playful jazzy Doot-Doot-Dooo!)
+    sax = np.zeros(int(0.84 * SR))
+    for d, dur, f in [(0.02, 0.18, 392.0), (0.24, 0.18, 440.0), (0.46, 0.35, 523.25)]:
+        t_sx = t_axis(dur)
+        n_sx = len(t_sx)
+        f_sx = np.full(n_sx, f) + 5.0 * np.sin(2 * math.pi * 5.5 * t_sx)
+        sx = biquad_bandpass(glottal_wave(f_sx, harmonics=10), 820.0, q=1.4) + 0.6 * biquad_lowpass(glottal_wave(f_sx, harmonics=8), 1600.0)
+        mix_at(sax, sx * env_ad(n_sx, 0.025, 0.07), d, 0.85)
+    s["instruments/saxophone"] = sax
+
+    # 11. Maracas (Crisp rhythmic Cha-Cha-Cha-Cha shakes)
+    maracas = np.zeros(int(0.74 * SR))
+    for d in [0.0, 0.14, 0.28, 0.44]:
+        n_mr = int(0.11 * SR)
+        sh = biquad_bandpass(pink_noise(n_mr), 3800.0, q=1.3) * env_perc(n_mr, 0.012, 0.032)
+        mix_at(maracas, sh, d, 0.95)
+    s["instruments/maracas"] = maracas
+
+    # 12. Violin (Sweet singing bowed strings)
+    violin = np.zeros(int(0.86 * SR))
+    for d, dur, f in [(0.04, 0.28, 440.0), (0.34, 0.48, 659.25)]:
+        t_vl = t_axis(dur)
+        n_vl = len(t_vl)
+        f_vl = np.full(n_vl, f) + 6.5 * np.sin(2 * math.pi * 6.0 * t_vl)
+        vl = biquad_lowpass(glottal_wave(f_vl, harmonics=12), 2800.0) * env_ad(n_vl, 0.07, 0.12)
+        mix_at(violin, vl, d, 0.85)
+    s["instruments/violin"] = violin
+
+    # 13. Harp (Golden ascending glissando)
+    harp = np.zeros(int(0.92 * SR))
+    for i, f in enumerate([261.63, 329.63, 392.0, 523.25, 659.25, 783.99]):
+        mix_at(harp, tone_karplus_guitar(f, 0.54), i * 0.075, 0.78)
+    s["instruments/harp"] = harp
 
     # --- E. NATURE & ENVIRONMENT (12) ---
     # 1. Sun
@@ -861,6 +994,57 @@ def build_all_sounds() -> dict[str, np.ndarray]:
         bloop = sine_sweep(0.11, f, f * 1.95) * env_perc(int(0.11 * SR), 0.005, 0.038)
         mix_at(wand, bloop, d, 0.9)
     s["objects/bubble-wand"] = wand
+
+    # 13. Toothbrush (Rhythmic Brush-Brush-Brush!)
+    tbrush = np.zeros(int(0.78 * SR))
+    for d in [0.02, 0.22, 0.42]:
+        n_tb = int(0.16 * SR)
+        sw = biquad_bandpass(pink_noise(n_tb), 2400.0, q=1.3) * env_ad(n_tb, 0.025, 0.045)
+        mix_at(tbrush, sw, d, 0.9)
+    mix_at(tbrush, tone_bell(783.99, 0.30), 0.46, 0.45)
+    s["objects/toothbrush"] = tbrush
+
+    # 14. Umbrella (Springy Pop Open! + gentle chime)
+    umb = np.zeros(int(0.74 * SR))
+    upop = sine_sweep(0.18, 220, 680) * env_perc(int(0.18 * SR), 0.004, 0.06)
+    mix_at(umb, upop, 0.03, 0.9)
+    mix_at(umb, tone_xylophone(659.25, 0.34), 0.22, 0.7)
+    mix_at(umb, tone_xylophone(783.99, 0.36), 0.32, 0.7)
+    s["objects/umbrella"] = umb
+
+    # 15. Cup (Gentle Sip-Sip glug)
+    cup = np.zeros(int(0.72 * SR))
+    for i, d in enumerate([0.04, 0.28]):
+        f = 340 + i * 70
+        sip = sine_sweep(0.16, f, f * 2.0) * env_ad(int(0.16 * SR), 0.015, 0.05)
+        mix_at(cup, sip, d, 0.9)
+    s["objects/cup"] = cup
+
+    # 16. Book (Crisp page Flip-Flap + magic storybook chime)
+    book = np.zeros(int(0.76 * SR))
+    for d in [0.02, 0.22]:
+        n_pg = int(0.12 * SR)
+        pg = biquad_bandpass(pink_noise(n_pg), 1900.0, q=1.1) * env_ad(n_pg, 0.015, 0.04)
+        mix_at(book, pg, d, 0.85)
+    for i, f in enumerate([523.25, 659.25, 783.99]):
+        mix_at(book, tone_bell(f, 0.32), 0.36 + i * 0.08, 0.65)
+    s["objects/book"] = book
+
+    # 17. Spoon (Bright Clink-Clink-Ting!)
+    spoon = np.zeros(int(0.72 * SR))
+    for d, f in [(0.0, 1174.66), (0.18, 1318.5), (0.36, 1567.98)]:
+        mix_at(spoon, tone_bell(f, 0.36), d, 0.85)
+    s["objects/spoon"] = spoon
+
+    # 18. Bath Rubber Duck (Classic double Squeak! Squeak!)
+    rduck = np.zeros(int(0.68 * SR))
+    for d in [0.02, 0.28]:
+        sq = (
+            sine_sweep(0.16, 980, 1460)
+            + 0.35 * sine_sweep(0.16, 1960, 2920)
+        ) * env_ad(int(0.16 * SR), 0.015, 0.045)
+        mix_at(rduck, sq, d, 0.9)
+    s["objects/rubber-duck"] = rduck
 
     return s
 

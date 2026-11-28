@@ -39,7 +39,11 @@ export type ShapeKind =
   | 'star'
   | 'heart'
   | 'rectangle'
-  | 'diamond';
+  | 'diamond'
+  | 'oval'
+  | 'pentagon'
+  | 'hexagon'
+  | 'crescent';
 
 export type SyncActionKind =
   | 'roar'
@@ -76,7 +80,7 @@ export type SyncActionKind =
   | 'storm';
 
 export type SoundEffectId =
-  // Animals (15)
+  // Animals (20)
   | 'lion'
   | 'elephant'
   | 'cat'
@@ -92,7 +96,12 @@ export type SoundEffectId =
   | 'pig'
   | 'owl'
   | 'dolphin'
-  // Colors & Shapes (14)
+  | 'bear'
+  | 'bee'
+  | 'penguin'
+  | 'goat'
+  | 'rabbit'
+  // Colors & Shapes (20)
   | 'red-heart'
   | 'blue-circle'
   | 'yellow-star'
@@ -107,7 +116,13 @@ export type SoundEffectId =
   | 'orange-square'
   | 'purple-star'
   | 'pink-heart'
-  // Vehicles (8)
+  | 'orange-oval'
+  | 'blue-oval'
+  | 'green-pentagon'
+  | 'purple-hexagon'
+  | 'yellow-crescent'
+  | 'pink-star'
+  // Vehicles (12)
   | 'car'
   | 'airplane'
   | 'train'
@@ -116,7 +131,11 @@ export type SoundEffectId =
   | 'ship'
   | 'motorcycle'
   | 'bus'
-  // Musical Playground (9)
+  | 'tractor'
+  | 'rocket'
+  | 'bicycle'
+  | 'submarine'
+  // Musical Playground (13)
   | 'piano'
   | 'xylophone'
   | 'drum'
@@ -126,6 +145,10 @@ export type SoundEffectId =
   | 'flute'
   | 'tambourine'
   | 'musical-notes'
+  | 'saxophone'
+  | 'maracas'
+  | 'violin'
+  | 'harp'
   // Nature & Environment (12)
   | 'sun'
   | 'moon'
@@ -139,7 +162,7 @@ export type SoundEffectId =
   | 'lightning'
   | 'ocean-waves'
   | 'snowflakes'
-  // Everyday Objects (12)
+  // Everyday Objects (18)
   | 'ball'
   | 'balloon'
   | 'clock'
@@ -151,7 +174,13 @@ export type SoundEffectId =
   | 'toy-train'
   | 'teddy-bear'
   | 'football'
-  | 'bubble-wand';
+  | 'bubble-wand'
+  | 'toothbrush'
+  | 'umbrella'
+  | 'cup'
+  | 'book'
+  | 'spoon'
+  | 'rubber-duck';
 
 export interface SyncTimingConfig {
   /** Expected duration of the matching audio asset in milliseconds */

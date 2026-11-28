@@ -82,6 +82,48 @@ export function ShapeIllustration({
             strokeLinejoin="round"
           />
         );
+      case 'oval':
+        return (
+          <ellipse
+            cx={150}
+            cy={150}
+            rx={106}
+            ry={74}
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={sw}
+          />
+        );
+      case 'pentagon':
+        return (
+          <path
+            d="M150 42 L248 114 L210 234 L90 234 L52 114 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+        );
+      case 'hexagon':
+        return (
+          <path
+            d="M100 54 L200 54 L250 150 L200 246 L100 246 L50 150 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+        );
+      case 'crescent':
+        return (
+          <path
+            d="M188 46 C118 46 66 94 66 152 C66 212 118 254 188 254 C214 254 236 244 250 226 C206 230 168 198 168 150 C168 106 198 74 234 66 C220 53 204 46 188 46 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+        );
       case 'triangle':
         return (
           <path
@@ -116,9 +158,10 @@ export function ShapeIllustration({
     }
   };
 
+  const faceX = shapeKind === 'crescent' ? 124 : 150;
   const faceY =
-    shapeKind === 'triangle'
-      ? 166
+    shapeKind === 'triangle' || shapeKind === 'pentagon'
+      ? 162
       : shapeKind === 'heart'
       ? 138
       : 150;
@@ -172,16 +215,22 @@ export function ShapeIllustration({
         />
 
         {/* Friendly Face */}
-        <CuteEyes leftX={126} rightX={174} y={faceY - 10} radius={9} color="#1E1B24" />
+        <CuteEyes
+          leftX={faceX - (shapeKind === 'crescent' ? 16 : 24)}
+          rightX={faceX + (shapeKind === 'crescent' ? 16 : 24)}
+          y={faceY - 10}
+          radius={shapeKind === 'crescent' ? 7.5 : 9}
+          color="#1E1B24"
+        />
         <RosyCheeks
-          leftX={106}
-          rightX={194}
+          leftX={faceX - (shapeKind === 'crescent' ? 24 : 44)}
+          rightX={faceX + (shapeKind === 'crescent' ? 24 : 44)}
           y={faceY + 8}
           color="#FFFFFF"
           opacity={0.5}
         />
         <path
-          d={`M134 ${faceY + 12} Q150 ${faceY + 26} 166 ${faceY + 12}`}
+          d={`M${faceX - 16} ${faceY + 12} Q${faceX} ${faceY + 26} ${faceX + 16} ${faceY + 12}`}
           fill="none"
           stroke="#1E1B24"
           strokeWidth="5"

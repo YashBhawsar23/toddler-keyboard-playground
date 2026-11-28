@@ -404,7 +404,6 @@ export function MusicIllustration({
     }
 
     case 'musical-notes':
-    default:
       return (
         <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
           <RisingMusicNotes color1="#6366F1" color2="#EC4899" />
@@ -431,6 +430,125 @@ export function MusicIllustration({
             <path d="M252 162 L252 94 Q276 102 272 126" fill="none" stroke="#FACC15" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M252 162 L252 94 Q276 102 272 126" fill="none" stroke="#78350F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </motion.g>
+        </svg>
+      );
+
+    case 'saxophone':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="mus-sax" />
+          <RisingMusicNotes color1="#D97706" color2="#F59E0B" />
+          <motion.g
+            animate={{ rotate: [-5, 5, -5], scale: [1, 1.04, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '150px 160px' }}
+          >
+            {/* Curved Golden Saxophone */}
+            <path
+              d="M114 48 L140 62 L152 192 C154 226 196 226 202 184 L208 148 L244 134 C238 202 216 254 156 254 C112 254 114 196 112 142 L106 72 L86 58 Z"
+              fill="#FACC15" stroke="#854D0E" strokeWidth="5.5" strokeLinejoin="round"
+            />
+            <ellipse cx={226} cy={140} rx={24} ry={10} fill="#B45309" stroke="#854D0E" strokeWidth="4" transform="rotate(-22 226 140)" />
+            {/* Pearl Keys */}
+            {[106, 130, 154, 178].map((y, idx) => (
+              <motion.circle
+                key={y}
+                cx={132} cy={y} r={6.5} fill="#FFFFFF" stroke="#854D0E" strokeWidth="3"
+                animate={{ scale: [1, 1.3, 1] }}
+                transition={{ duration: 0.55, repeat: Infinity, delay: idx * 0.14 }}
+                style={{ transformOrigin: `132px ${y}px` }}
+              />
+            ))}
+          </motion.g>
+        </svg>
+      );
+
+    case 'maracas': {
+      const leftShake = buildBeatKeyframes([beats[0] ?? 0, beats[2] ?? 0.28], durSec, -14, 16, 0.12);
+      const rightShake = buildBeatKeyframes([beats[1] ?? 0.14, beats[3] ?? 0.44], durSec, 14, -16, 0.12);
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="mus-mar" />
+          <RisingMusicNotes color1="#E11D48" color2="#22C55E" />
+          {/* Left Red/Yellow Maraca */}
+          <motion.g
+            animate={{ rotate: leftShake.values }}
+            transition={{ duration: leftShake.duration, times: leftShake.times }}
+            style={{ transformOrigin: '104px 236px' }}
+          >
+            <rect x={96} y={156} width={18} height={86} rx={9} fill="#B45309" stroke="#451A03" strokeWidth="4.5" />
+            <ellipse cx={105} cy={112} rx={40} ry={50} fill="#EF4444" stroke="#7F1D1D" strokeWidth="5" />
+            <path d="M68 106 Q105 120 142 106" fill="none" stroke="#FACC15" strokeWidth="10" />
+            <path d="M72 130 Q105 144 138 130" fill="none" stroke="#22C55E" strokeWidth="8" />
+          </motion.g>
+          {/* Right Blue/Pink Maraca */}
+          <motion.g
+            animate={{ rotate: rightShake.values }}
+            transition={{ duration: rightShake.duration, times: rightShake.times }}
+            style={{ transformOrigin: '196px 236px' }}
+          >
+            <rect x={186} y={156} width={18} height={86} rx={9} fill="#B45309" stroke="#451A03" strokeWidth="4.5" />
+            <ellipse cx={195} cy={112} rx={40} ry={50} fill="#38BDF8" stroke="#0C4A6E" strokeWidth="5" />
+            <path d="M158 106 Q195 120 232 106" fill="none" stroke="#F472B6" strokeWidth="10" />
+            <path d="M162 130 Q195 144 228 130" fill="none" stroke="#FACC15" strokeWidth="8" />
+          </motion.g>
+        </svg>
+      );
+    }
+
+    case 'violin':
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="mus-vio" />
+          <GroundShadow cy={272} rx={68} />
+          <RisingMusicNotes color1="#B45309" color2="#EC4899" />
+          <motion.g
+            animate={{ rotate: [-6, 4, -6] }}
+            transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '150px 160px' }}
+          >
+            <path
+              d="M150 108 C114 108 98 132 106 156 C112 170 92 182 88 206 C84 242 114 264 150 264 C186 264 216 242 212 206 C208 182 188 170 194 156 C202 132 186 108 150 108 Z"
+              fill="#D97706" stroke="#78350F" strokeWidth="5.5"
+            />
+            <rect x={140} y={36} width={20} height={116} rx={6} fill="#78350F" stroke="#451A03" strokeWidth="4" />
+            <circle cx={150} cy={32} r={12} fill="#B45309" stroke="#451A03" strokeWidth="4" />
+            <rect x={136} y={224} width={28} height={24} rx={6} fill="#1E293B" />
+            {[144, 148, 152, 156].map((x) => (
+              <line key={x} x1={x} y1={42} x2={x} y2={224} stroke="#FEF3C7" strokeWidth="2" />
+            ))}
+          </motion.g>
+          {/* Gliding Bow */}
+          <motion.g
+            animate={{ x: [-28, 28, -28] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <line x1={62} y1={184} x2={238} y2={166} stroke="#92400E" strokeWidth="6" strokeLinecap="round" />
+            <line x1={66} y1={190} x2={234} y2={172} stroke="#FFFBEB" strokeWidth="3" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      );
+
+    case 'harp':
+    default:
+      return (
+        <svg viewBox="0 0 300 300" className="w-full h-full drop-shadow-xl" aria-hidden="true">
+          <ToyLightingDefs idPrefix="mus-harp" />
+          <GroundShadow cy={270} rx={72} />
+          <RisingMusicNotes color1="#7C3AED" color2="#FACC15" />
+          {/* Shimmering Harp Strings */}
+          {[104, 120, 136, 152, 168, 184].map((x, idx) => (
+            <motion.line
+              key={x}
+              x1={x} y1={72 + idx * 8} x2={x} y2={226} stroke="#FEF08A" strokeWidth="3"
+              animate={{ opacity: [0.55, 1, 0.55], x: [0, 1.5, 0] }}
+              transition={{ duration: 0.45, repeat: Infinity, delay: idx * 0.08 }}
+            />
+          ))}
+          {/* Golden Winged Harp Frame */}
+          <path d="M84 236 L216 236 L204 256 L96 256 Z" fill="#D97706" stroke="#78350F" strokeWidth="5" strokeLinejoin="round" />
+          <path d="M90 236 L82 62 C80 42 104 40 116 58 C134 86 168 86 206 112 C226 126 218 154 200 162 L188 236" fill="none" stroke="#FACC15" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M90 236 L82 62 C80 42 104 40 116 58 C134 86 168 86 206 112 C226 126 218 154 200 162 L188 236" fill="none" stroke="#854D0E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
   }
